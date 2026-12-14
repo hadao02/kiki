@@ -5,7 +5,6 @@ import threading
 import wave
 import argparse
 import numpy as np
-from moonshine_voice import Transcriber, ModelArch
 from voice_assistant.config import (SAMPLE_RATE, PIPER_MODEL_PATH, PIPER_CONFIG_PATH,
                                     VAD_MODEL_PATH, MOONSHINE_CACHE_DIR)
 from voice_assistant.vad import SileroVAD, SpeechRecorder
@@ -53,6 +52,7 @@ class _PiperTTS:
 class Backend:
     """Single-use replay owns its model until process exit."""
     def __init__(self):
+        from moonshine_voice import Transcriber, ModelArch
         self._lock = threading.Lock()
         paths = list(MOONSHINE_CACHE_DIR.rglob("small-streaming-en/*/streaming_config.json"))
         if len(paths) != 1:

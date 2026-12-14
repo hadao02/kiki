@@ -45,3 +45,15 @@ Use new output filenames or omit the output flag. The default test command `pyth
 4. [The router](demo.py) chooses a [calendar readback](voice_assistant/calendar_speech.py) or a [TypeScript expense check](extensions/finance_policy.ts). Piper synthesizes the response.
 
 The tests check two generated utterances end to end. They do not measure live microphone accuracy, latency, speaker diversity or the full agent’s performance. Unexpected calendar wording can trigger a help message. Use fictional text only. Shell history and terminal output can retain requests. The optional streaming observer can receive partial transcripts and is disabled here.
+
+## Where can a turn fail?
+
+```text
+Piper request → Vosk wake gate → Silero endpoint → Moonshine transcript
+                                                        ↓
+Piper reply ← calendar readback or expense preview ← command router
+```
+
+Run `python3 evaluate.py` for ten fictional transcript checks without downloading models. These cover calendar rounding, unsupported requests, spoken numbers, denial, hypothetical payments, questions and conflicting amounts. In the reference run, all ten checks passed. The two optional audio tests additionally exercise wake detection, transcription and response audio generation.
+
+Try changing “I spent one hundred twenty on lunch” to “I paid two thousand dollars”. The second request yields no preview because the demo deliberately rejects unsupported magnitudes. A passing transcript test says nothing about whether a microphone captured the amount correctly. The demo never commits a transaction.
